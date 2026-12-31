@@ -44,6 +44,11 @@ Then copy `target/release/avatar.exe` to `plugin/ascii-avatar/native`.
 She is an original character. Step by step: [HOW-SHE-WAS-MADE.txt](avatar/HOW-SHE-WAS-MADE.txt). The tools that measured her walk from a video
 are in `avatar/fit`.
 
+## Licence
+
+Copyright 2026 Nezara. ASCII Avatar is under the [Apache License 2.0](LICENSE): you may use, change, share and sell it, as long as you
+keep the licence and the credits. The parts made by others keep their own licences, listed below.
+
 ## Credits
 
 She is built from the work below. What was changed in it is listed in [NOTICE.txt](avatar/NOTICE.txt) and [voice/LICENSES.txt](avatar/voice/LICENSES.txt).

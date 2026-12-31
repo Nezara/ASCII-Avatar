@@ -37,5 +37,7 @@ Speaking uses about half of one processor core and 80 MB more memory; the memory
 `hooks/register.tsx` listens to the session and passes one short line per event to the avatar. It never changes, delays or
 refuses anything Claude does.
 
+Copyright 2026 Nezara, under the Apache License 2.0 (`LICENSE-APACHE-2.0.txt`). The parts made by others keep their own licences.
+
 How she was made is in `HOW-SHE-WAS-MADE.txt`. Credits and licences for the model, textures and libraries she is built from are in
 `NOTICE.txt`, and for her voice in `voice/LICENSES.txt`. The files named there are built into `avatar.exe`.

@@ -1,3 +1,7 @@
+ASCII Avatar
+Copyright 2026 Nezara
+Licensed under the Apache License 2.0, in LICENSE-APACHE-2.0.txt. The parts below were made by others and keep their own licences.
+
 Parts of this avatar made by others, and the licences they come under
 How she was made, step by step, is in HOW-SHE-WAS-MADE.txt
 
