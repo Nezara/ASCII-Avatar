@@ -1,0 +1,91 @@
+  wince: [{ d: .55, down: .45, low: .30, press: .30, pit: .03 }],
+  grimace: [
+    { d: 1.1, down: .30, low: .85, stretch: .95, lower: .55, sneer: .35, nose: .45, smile: -.05, jaw: .02, rol: .07, pit: -.03, yaw: .05 },
+    { d: .6, low: .40, press: .45, stretch: .20, down: .20, rol: .03 }],
+  shush: [
+    { d: .75, ...YOU, arms: 'lips', sign: 1, turn: 0, brow: .35, oo: .25, smile: -.10, pit: -.02, near: 2, still: 1 },
+    { d: 2.3, ...YOU, arms: 'lips', sign: 1, turn: 0, brow: .45, oo: .60, smile: -.12, low: .20, pit: .01, rol: .05, near: 4, still: 1, stare: 1 },
+    { d: .5, ...YOU, arms: 'lower', sign: 1, turn: 0, brow: .15, smile: .12, low: .35, rol: .05, near: 4, still: .8 },
+    { d: .7, ...YOU, sign: 1, turn: 0, brow: .15, smile: .12, low: .35, rol: .05, near: 4, still: .6 }],
+  shoulder: [
+    { d: .8, gx: .30, gy: -.05, turn: .30, smile: -.06 },
+    { d: .6, gx: .12, gy: -.10, turn: .60, pit: .04, low: .20 },
+    { d: 3.2, ...YOU, turn: .62, pit: .04, rol: -.09, cover: .35, low: .45, down: .15, smile: -.04, side: .20, jaw: .02, still: .6, near: 14 },
+    { d: 1.8, ...YOU, turn: .45, rol: -.05, cover: .27, low: .40, smile: .26, still: .3, near: 12 }],
+  tilt: [
+    { d: .5, ...YOU, rol: .06 },
+    { d: 2.6, ...YOU, rol: .15, pit: .02, cover: .30, low: .30, brow: .14, smile: .16, still: .4, near: 18 },
+    { d: 1.6, ...YOU, rol: .12, cover: .28, low: .40, smile: .34, near: 16, blink: 2 }],
+  trace: [
+    { d: .9, ...YOU, cover: .32, low: .40, down: .20, smile: -.14, still: .7, near: 14 },
+    { d: .7, gx: .07, gy: .01, cover: .34, low: .50, down: .28, smile: -.14, jaw: .02, still: .8, near: 20, stare: 1 },
+    { d: .7, gx: -.07, gy: .01, cover: .34, low: .50, down: .28, smile: -.14, jaw: .02, still: .8, near: 22, stare: 1 },
+    { d: .9, gx: 0, gy: -.13, cover: .32, low: .50, down: .22, worry: .10, smile: -.12, jaw: .04, still: .8, near: 24, stare: 1 },
+    { d: 1.7, ...YOU, cover: .36, low: .55, down: .22, worry: .15, smile: -.08, side: .10, jaw: .035, rol: .05, still: .7, near: 24, bow: .05 },
+    { d: 1.8, ...YOU, cover: .28, low: .40, smile: .20, side: .15, rol: .09, near: 10 }],
+  away: [
+    { d: 1.2, gx: .40, gy: .10, smile: -.10, rol: -.04 },
+    { d: 1.0, gx: .34, gy: -.02, smile: .16, low: .30, rol: -.02 },
+    { d: 2.6, ...YOU, cover: .28, low: .40, smile: .30, pit: .04, rol: .09, near: 16, blink: 1.2 }],
+  sigh: [
+    { d: 2.4, ...YOU, sigh: 1, puff: .18, cover: .64, low: .20, pit: -.05, rol: .05, smile: -.06, still: .5 },
+    { d: 2.2, ...YOU, cover: .31, low: .30, pit: .04, rol: .09, smile: .18, near: 6 }],
+  hello: [{ d: .32, ...YOU, brow: .9, smile: .10, quick: 1 }, { d: 2.4, ...YOU, cover: .24, low: .35, smile: .32, rol: .06, near: 10 }],
+  curious: [
+    { d: .5, ...YOU, arch: .5, rol: .06 },
+    { d: 2.4, ...YOU, arch: 1.0, down: .10, cover: .20, rol: .15, bow: .06, near: 14, still: .5 },
+    { d: 1.5, ...YOU, arch: .3, cover: .26, low: .35, smile: .24, side: .12, rol: .08, near: 8 }],
+  nod: [{ d: 1.3, ...YOU, cover: .24, low: .30, smile: .12, press: .30, nod: 2 }, { d: 1.6, ...YOU, cover: .27, low: .40, smile: .28, rol: .05, near: 8, blink: 1.8 }],
+  shake: [
+    { d: .30, ...YOU, yaw: .13, smile: .16, low: .35, quick: 1 }, { d: .32, ...YOU, yaw: -.13, smile: .20, low: .40, quick: 1 }, { d: .32, ...YOU, yaw: .10, smile: .24, low: .40, quick: 1 }, { d: .32, ...YOU, yaw: -.05, smile: .28, low: .40, quick: 1 },
+    { d: 1.6, ...YOU, smile: .34, low: .40, cover: .25, rol: .10, near: 8 }],
+  idea: [
+    { d: 1.5, gx: .30, gy: .26, press: .35, oo: .12, down: .25, rol: .07, smile: -.12 },
+    { d: .8, gx: -.12, gy: .24, oo: .15, down: .10, rol: .02, smile: -.08 },
+    { d: .7, ...YOU, brow: 1.0, cover: .10, smile: .22, jaw: .04, pit: -.05, quick: 1, near: 8 },
+    { d: 1.7, ...YOU, brow: .15, cover: .22, low: .40, smile: .38, rol: .06, near: 14 }],
+  delight: [
+    { d: .8, ...YOU, brow: 1.0, cover: .08, oo: .35, jaw: .08, smile: -.05, pit: -.05, quick: 1 },
+    { d: 2.2, ...YOU, brow: .30, cover: .24, low: .60, smile: .52, jaw: .03, nose: .25, rol: .08, near: 14 }],
+  listen: [
+    { d: 2.6, ...YOU, yaw: .24, rol: .10, pit: .03, cover: .22, low: .20, brow: .15, smile: -.02, bow: .06, still: .6, near: 14 },
+    { d: 1.2, ...YOU, yaw: .18, rol: .08, cover: .24, low: .30, smile: .10, nod: 1, near: 12 },
+    { d: 1.4, ...YOU, smile: .26, low: .40, cover: .24, rol: .04, near: 6 }],
+  follow: [
+    { d: .7, gx: -.46, gy: .10, brow: .35, cover: .16 }, { d: .6, gx: -.22, gy: .24, brow: .40, smile: .05 }, { d: .6, gx: .06, gy: .28, brow: .40, smile: .10 }, { d: .6, gx: .30, gy: .18, brow: .30, smile: .14 }, { d: .9, gx: .46, gy: -.02, brow: .15, smile: .18 },
+    { d: 1.8, ...YOU, smile: .30, low: .40, cover: .24, rol: .08, blink: 1.2, near: 8 }],
+  stretch: [
+    { d: 1.4, ...YOU, cover: 1.0, rol: .24, pit: .03, smile: -.08, turn: .20 },
+    { d: 1.0, ...YOU, cover: 1.0, rol: .04, pit: .16, smile: -.06, turn: .24 },
+    { d: 1.5, ...YOU, cover: 1.0, rol: -.24, pit: .02, sigh: 1, smile: .02, turn: .30 },
+    { d: 1.8, ...YOU, cover: .28, low: .30, smile: .20, rol: -.04, near: 6 }],
+  wink: [
+    { d: .8, ...YOU, cover: .24, low: .30, smile: .10, side: .15, rol: .08, near: 8 },
+    { d: .24, ...YOU, wink: 1, low: .55, smile: .16, side: .40, rol: .12, pit: .02, near: 10, quick: 1, stare: 1 },
+    { d: 1.8, ...YOU, cover: .24, low: .45, smile: .26, side: .25, rol: .10, near: 10, stare: 1 }],
+  tease: [
+    { d: 1.7, ...YOU, oo: .55, down: .15, arch: .55, cover: .30, low: .50, smile: -.20, puff: .30, rol: -.08, near: 10, still: .5 },
+    { d: .7, gx: .26, gy: .06, oo: .20, arch: .30, smile: -.10, press: .45, rol: -.03 },
+    { d: 1.8, ...YOU, cover: .26, low: .45, smile: .14, side: .38, rol: .09, near: 12 }],
+  dream: [
+    { d: 3.2, gx: .34, gy: .14, turn: .34, sigh: 1, low: .15, smile: .02, rol: .06, still: .5 },
+    { d: 1.0, gx: .22, gy: -.06, turn: .30, smile: .14, low: .25, rol: .04 },
+    { d: 1.8, ...YOU, cover: .24, low: .35, smile: .28, rol: .08, blink: 1.6 }],
+  wave: [
+    { d: 1.0, ...YOU, arms: 'wave', brow: .40, smile: .24, near: -165, rol: .05 },
+    { d: 1.7, ...YOU, arms: 'wave', wave: 1, brow: .20, smile: .40, low: .40, near: -165, rol: .09 },
+    { d: 1.4, ...YOU, smile: .30, low: .40, cover: .24, near: -30, rol: .05 }],
+  heart: [
+    { d: 1.0, ...YOU, arms: 'heart', worry: .20, smile: .06, rol: .05, near: -60 },
+    { d: 2.6, ...YOU, arms: 'heart', worry: .30, cover: .26, low: .35, smile: .22, rol: .12, pit: .04, sigh: 1, near: -60, still: .4 },
+    { d: 1.4, ...YOU, smile: .28, low: .40, cover: .24, near: -20 }],
+  hand: [
+    { d: 1.1, gx: .22, gy: -.20, arms: 'hand', near: -165, smile: -.10 },
+    { d: 1.8, gx: .24, gy: -.20, arms: 'hand', fan: 1, brow: .25, smile: -.06, rol: .06, near: -165 },
+    { d: 1.9, gx: .24, gy: -.18, arms: 'back', fan: 1, brow: .30, smile: .06, low: .20, rol: .08, near: -165 },
+    { d: 1.8, ...YOU, smile: .26, low: .35, cover: .24, rol: .06, near: -25, blink: 1.2 }],
+  shrug: [
+    { d: .9, ...YOU, arms: 'shrug', both: 1, lift: 1, press: .35, chin: .40, sad: .25, brow: .70, smile: .06, side: .16, rol: .14, near: -90 },
+    { d: .9, ...YOU, arms: 'shrug', both: 1, lift: .8, press: .15, chin: .15, brow: .45, smile: .16, side: .22, rol: .12, near: -90 },
+    { d: 1.4, ...YOU, smile: .28, low: .40, cover: .24, rol: .04, near: -30 }],
+  aside: [{ d: 2.4, rol: .09, low: .30, near: 10, bow: .04 }, { d: 1.4, brow: .5, smile: .08 }, { d: 1.1, gx: .24, gy: -.08, rol: -.04 }, { d: 2.6, ...YOU, cover: .31, low: .40, near: 14, still: .4 }, { d: 2.0, smile: .16, low: .35, rol: -.07 }]

@@ -1,0 +1,2 @@
+//#include LIGHT
+uniform float uFine; varying float vZ, vT; void main(){ gl_FragColor=finish(uMode>1.5?vec3(.2):mix(vec3(.012,.007,.008),vec3(.06,.035,.035),vT),vZ,vec3(0.)); if(uFine<.5&&uMode<1.5) gl_FragColor.a=.5; }

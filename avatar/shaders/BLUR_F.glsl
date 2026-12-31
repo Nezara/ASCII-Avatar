@@ -1,0 +1,2 @@
+//#include HASH
+uniform sampler2D tIn; uniform vec2 uStep; uniform float uFirst; varying vec2 vUv; void main(){ vec3 s=vec3(0.); float w=0., al=0.; for(int i=-5;i<=5;i++){ float k=exp(-float(i*i)/9.); vec4 t=texture2D(tIn,vUv+uStep*float(i)); float g=1.; if(uFirst>.5){ float cd=floor(t.a*255.+.5), id=mod(cd,32.); g=id<.5?0.:id>19.5?.80:id>18.5?1.05:id>17.5?.50:id>16.5?.30:cd>31.5?.24:.15; } s+=t.rgb*g*k*(uFirst>.5?vec3(.42,.86,1.12):vec3(1.)); al+=t.a*k; w+=k; } gl_FragColor=vec4(s,al)/w; }

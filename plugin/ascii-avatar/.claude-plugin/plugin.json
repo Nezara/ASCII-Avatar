@@ -1,0 +1,6 @@
+{
+  "name": "ascii-avatar",
+  "version": "0.1.0",
+  "description": "A live ASCII avatar on your desktop that reacts to what Claude is doing. Windows. Runs locally and uses no tokens.",
+  "types": "./types/index.d.ts"
+}

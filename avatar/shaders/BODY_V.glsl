@@ -1,0 +1,7 @@
+attribute vec4 bi, bw, fg; attribute float ao, nk; uniform mat4 uBones[17], uHead; uniform vec3 uCarry; uniform float uBreath, uHS; uniform vec3 uFj[15], uFa[5]; uniform float uCurl[10]; varying vec3 vN, vW, vR, vNr; varying vec2 vUv; varying float vAo, vZ;
+void main(){ mat4 B=uBones[int(bi.x+.5)]*bw.x+uBones[int(bi.y+.5)]*bw.y+uBones[int(bi.z+.5)]*bw.z+uBones[int(bi.w+.5)]*bw.w; vec3 p=position; float c=smoothstep(-53.,-39.,p.y)*smoothstep(-13.,-23.,p.y)*step(abs(p.x),14.); p+=normal*c*uBreath*.35; vec3 n=normal;
+  if(fg.x>.5){                                   // fingers: three hinges each, the tip first, worked out for the left hand and mirrored
+    int f=int(fg.x-.5); float sd=sign(p.x), c=uCurl[f+(sd<0.?0:5)]; vec3 a=uFa[f]; p.x*=sd; n.x*=sd;
+    for(int j=2;j>=0;j--){ float w=(j==2?fg.w*.62:j==1?fg.z*1.05:fg.y*.80)/255.*c; if(abs(w)>.002){ float C=cos(w), S=sin(w); vec3 o=uFj[f*3+j], q=p-o; p=o+q*C+cross(a,q)*S+a*dot(a,q)*(1.-C); n=n*C+cross(a,n)*S+a*dot(a,n)*(1.-C); } } p.x*=sd; n.x*=sd; }
+  if(nk>.004){ p=mix(p,(uHead*vec4(mix(vec3(0.,-6.2,-5.6),p,uHS),1.)).xyz-uCarry*(1.-clamp((p.y+19.)/11.,0.,1.)),nk); n=normalize(mix(n,mat3(uHead)*n,nk)); }      // the collar goes with the neck
+  vR=position; vNr=normal; vUv=uv; vAo=ao; vec4 w=modelMatrix*(B*vec4(p,1.)); vW=w.xyz; vN=mat3(modelMatrix)*(mat3(B)*n); vec4 v=viewMatrix*w; vZ=v.z; gl_Position=projectionMatrix*v; }

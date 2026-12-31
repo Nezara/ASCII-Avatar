@@ -1,0 +1,2 @@
+//#include RIG
+varying float vZ, vT; attribute float t; void main(){ vec3 p=position, n=vec3(0.,0.,1.); if(t>1.5){ float sh=smoothstep(.15,.80,mix(uLid.x,uLid.y,step(0.,p.x))); p.y+=.20*sh; p.z+=.07*sh; } pose(p,n); vT=t>1.5?0.:t; vec4 v=viewMatrix*modelMatrix*vec4(p,1.); vZ=v.z; gl_Position=projectionMatrix*v; }

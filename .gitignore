@@ -1,0 +1,10 @@
+# build output, and a setting that only makes sense on the PC it was written on
+target/
+__pycache__/
+/avatar/.cargo/
+
+# a program that was still running when it was replaced
+avatar-old*.exe
+
+# written by Claude Code when it loads the plugin
+.claude-plugin/types/

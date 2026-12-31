@@ -1,0 +1,26 @@
+How she was made
+
+She is an original character. The reference pictures, videos and first voice sample were generated with AI models and used as something to measure from. The pictures, videos and recordings themselves are not in here, but her skin picture (skin3.jpg) carries detail taken from the video.
+Work by other people that is in here is credited in NOTICE.txt and voice/LICENSES.txt.
+
+Her look
+1. A full reference character was generated with an AI image model.
+2. Two turnaround videos of that character were generated with an AI video model, so she could be seen from every side.
+3. Points on her face and figure were found in the video frames (Photohuman, with Google's GNM landmark network).
+4. Google's GNM head and body models were refitted to those points, then reshaped and reduced to small tables. Her skin was measured from the same video.
+5. Hands and feet from MakeHuman were fitted at the cuffs. The lash curl follows ICT-FaceKit. The suit was made for her.
+6. The flow of her hair was measured from a turnaround video, then rebuilt as strands that are simulated as she moves.
+
+Her movement
+7. Her walk was measured from a 20-second video of a woman in the same suit walking on the spot through a full turn, so that every joint was seen from all sides (avatar/fit). How far her hips and shoulders twist was turned down by eye.
+8. Her moods, gestures, balance and coding scene were written by hand as code. Nothing is played back from a recording.
+
+Her drawing
+9. Each frame she is drawn in 3D, then turned into linked circuit-like characters that follow the edges and light of her face and body.
+
+Her voice
+10. A sample was generated at random by a free web service. Which one was not recorded.
+11. A voice profile for Kitten TTS 2 Nano was tuned starting from that sample. The result does not sound like the sample.
+12. Effects are added as she speaks: a little deeper, softer S sounds, a light double, and a small metallic room.
+
+Made with Claude, directed by her owner.

@@ -1,0 +1,4 @@
+uniform sampler2D tAvg, tMask, tBehind; uniform vec2 uRes, uCells; uniform float uBack; float clear(float behind){ return 1.-behind*step(.12,texelFetch(tAvg,ivec2(gl_FragCoord.xy/uRes*uCells),0).a); }
+// the dome stands out from whatever is behind the window there: near white on something dark, near black on something bright. Close around her, her own dark backing counts. soft: 1 for a glow, which stays blue and is faint on white
+vec4 ink(vec3 c, float a, float soft){ vec2 p=gl_FragCoord.xy/uRes; float d=smoothstep(.4,.6,texture2D(tBehind,p).r)*(1.-step(.35,uBack*smoothstep(.06,.40,texture2D(tMask,p).a))), warm=step(c.b,c.r);
+  vec3 light=mix(c,vec3(1.),.6*(1.-warm)*(1.-soft)), dark=mix(mix(vec3(.01,.03,.07),vec3(.05,.35,.75),soft),vec3(.70,.18,0.),warm); a=1.-pow(1.-clamp(a,0.,1.),mix(1.9,1.,soft)); a*=1.-.65*soft*d; return vec4(mix(light,dark,d)*a,a); }

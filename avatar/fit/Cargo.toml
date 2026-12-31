@@ -1,0 +1,10 @@
+[package]
+name = "fit"
+version = "0.1.0"
+edition = "2021"
+description = "Turns a recorded walk (.bvh) into one clean cycle that fits her body. A workshop tool: not part of the plugin."
+
+[profile.release]
+opt-level = 3
+
+[workspace]

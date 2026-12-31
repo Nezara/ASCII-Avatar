@@ -1,0 +1,1 @@
+attribute vec4 col; attribute vec2 kind; varying vec4 vC; varying vec2 vUv, vK; void main(){ vC=col; vUv=uv; vK=kind; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }

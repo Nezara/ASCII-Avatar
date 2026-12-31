@@ -1,0 +1,4 @@
+attribute vec3 at; uniform vec3 uC; uniform vec4 uD; uniform float uTime, uPx; uniform vec4 uN[18]; varying float vA, vG, vB; float h(float x){ return fract(sin(x*78.233)*43758.5453); }
+void main(){ float a=at.x+uD.w, r=uD.x*pow(1.-at.y*at.y,.32); vec3 p=vec3(sin(a)*r,uD.y+uD.z*at.y,cos(a)*r), w=p+uC; float n=0.; for(int i=0;i<18;i++){ vec3 d=p-uN[i].xyz; n+=uN[i].w*exp(-dot(d,d)/420.); }
+  float tk=floor(uTime*(.5+2.*at.z)+at.z*9.); vG=floor(h(at.z*31.+tk)*32.); vB=smoothstep(6.,-10.,p.z); vA=(.32+.24*sin(uTime*(.6+at.z)+at.z*40.))*(.35+.65*vB)+n*.8; vA*=mix(smoothstep(24.,44.,abs(p.x)),1.,vB);
+  vec4 v=viewMatrix*vec4(w,1.); gl_Position=projectionMatrix*v; gl_PointSize=max(5.,uPx*4.2/-v.z); }

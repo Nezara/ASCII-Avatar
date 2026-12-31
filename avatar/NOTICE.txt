@@ -1,0 +1,130 @@
+Parts of this avatar made by others, and the licences they come under
+How she was made, step by step, is in HOW-SHE-WAS-MADE.txt
+
+GNM Head (Google), Apache License 2.0
+  The base of her head, and the 18 facial expressions, in head3.json. Changed: refitted to one face, measured from a generated turnaround video, resculpted, reduced to small tables.
+  https://github.com/google/GNM   http://www.apache.org/licenses/LICENSE-2.0
+
+Tongue shapes inside GNM Head (Salvador Medina), MIT License
+  GNM Head credits these for the tongue inside its mouth, so the credit is passed on here. Text at the end.
+
+GNM Body (Google), Apache License 2.0
+  The base of her body in body3.json. Changed: refitted to the figure in a generated turnaround video, smoothed, dressed in a suit, given a shorter neck and a simpler skeleton.
+  https://github.com/google/GNM   http://www.apache.org/licenses/LICENSE-2.0
+
+GNM landmark network (Google), Apache License 2.0, as packed by Photohuman (super3), MIT License
+  Used as a tool only: it found points on the video frames that head3.json and body3.json were fitted to. Neither the network nor any Photohuman code is in here.
+  https://github.com/google/GNM   https://github.com/super3/photohuman
+
+MakeHuman base mesh (MakeHuman team), CC0 1.0
+  Her hands and feet in body3.json. Changed: resized, joined to the suit at the cuffs, given new finger joints. Only the mesh is used, none of the MakeHuman program.
+  https://github.com/makehumancommunity/makehuman
+
+ICT-FaceKit (USC Institute for Creative Technologies), MIT License
+  The curl and fan of her eyelashes in head3.json. Changed: resized and simplified.
+  https://github.com/ICT-VGL/ICT-FaceKit
+
+MediaPipe Pose Landmarker (Google), Apache License 2.0
+  Used as a tool only: it found her joints on the frames of the walking video that walk.txt was measured from. It is not in here.
+  https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+
+Rust libraries built into avatar.exe
+  base64 (Alice Maz, Marshall Pierce and others), MIT or Apache License 2.0. https://github.com/marshallpierce/rust-base64
+  serde_json, serde_core, itoa (David Tolnay, Erick Tryzelaar and others), MIT or Apache License 2.0. https://github.com/serde-rs/json   https://github.com/serde-rs/serde   https://github.com/dtolnay/itoa
+  zmij (David Tolnay), MIT License. https://github.com/dtolnay/zmij
+  memchr (Andrew Gallant, bluss), MIT License or Unlicense. https://github.com/BurntSushi/memchr
+  windows-sys, windows-targets (Microsoft), MIT or Apache License 2.0. https://github.com/microsoft/windows-rs
+  zune-jpeg, zune-core (Caleb Etemesi), MIT, Apache License 2.0 or Zlib. https://github.com/etemesi254/zune-image
+  The Rust standard library (The Rust Project Developers), MIT or Apache License 2.0. https://github.com/rust-lang/rust
+  Where there is a choice, they are used under the Apache License 2.0; memchr and zmij under the MIT License, whose text is at the end.
+
+Idea only, nothing copied
+  The Terminal view was prompted by Screensavers for Claude Code (Druthulu, MIT with the Commons Clause). None of its code or drawings are in here.
+  https://github.com/Druthulu/claude-code-screensavers
+
+Her voice has its own list: voice/LICENSES.txt
+The full Apache License 2.0 is in LICENSE-APACHE-2.0.txt
+
+--- MIT License text (ICT-FaceKit) ---
+MIT License
+
+Copyright (c) 2020 USC Institute for Creative Technologies
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- MIT License text (tongue shapes in GNM Head) ---
+Copyright (c) 2022 Salvador Medina
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- MIT License text (memchr) ---
+Copyright (c) 2015 Andrew Gallant
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- MIT License text (zmij) ---
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
