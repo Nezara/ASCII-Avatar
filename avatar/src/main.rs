@@ -43,7 +43,7 @@ fn main() {
         Some("hatch") => { link::hatch(); Ok(()) } Some("say") => send(format!("say\t{}", a[1..].join(" "))), Some("mood") => send(format!("mood\t{}", a.get(1).map_or("idle", String::as_str))), Some("voice") => send(format!("voice\t{}", a.get(1).map_or("on", String::as_str))), Some(w @ ("size" | "resolution" | "walk")) => send(format!("{w}\t{}", a.get(1).map_or("", String::as_str))), Some("look") => { println!("{}", widget::look()); Ok(()) } Some("demo") => send("demo".into()), Some("quit") => send("quit".into()),
         Some("text") => { let n = |i: usize, d: usize| a.get(i).and_then(|s| s.parse().ok()).unwrap_or(d); term::still(n(2, 100), n(3, 50), a.get(1).and_then(|m| mood(m)).unwrap_or(mind::Mood::Idle)).map(|s| println!("{s}")) }
         Some("snap") => snap(&a[1..]), Some("film") => film(&a[1..]), Some("wav") => voice::wav(a.get(1).map_or("her.wav", String::as_str), &a[2.min(a.len())..].join(" ")).map(|s| println!("{s}")),
-        Some("sounds") => (|| { let h = voice::Her::new()?; let f = std::fs::read_to_string(a.get(1).ok_or("which file?")?).map_err(|e| e.to_string())?; for l in f.lines() { for p in words::pieces(l) { println!("{p}\t{}", h.sounds.of(&p)); } } Ok(()) })(), _ => { println!("{HELP}"); Ok(()) }
+        Some("sounds") => (|| { let h = voice::Her::new()?; let f = std::fs::read_to_string(a.get(1).ok_or("which file?")?).map_err(|e| e.to_string())?; for l in f.lines() { for p in words::pieces(l) { println!("{p}\t{}", h.sounds.of(&p)); } } Ok(()) })(), None if link::alone() => { link::wake(); Ok(()) } _ => { println!("{HELP}"); Ok(()) }
     };
     if let Err(e) = r { eprintln!("avatar: {e}"); std::process::exit(1); }
 }

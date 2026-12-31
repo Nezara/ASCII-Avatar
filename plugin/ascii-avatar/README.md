@@ -8,6 +8,12 @@ of it is kept or sent.
 
 Windows only. She is a native program (`native/avatar.exe`), not a web page. Everything stays on your PC, and she uses no tokens.
 
+## Installing
+
+In a Claude Code session, in the Code tab of the desktop app or in the terminal:
+
+    /plugin install ascii-avatar --marketplace Nezara/ASCII-Avatar
+
 ## Using her
 
 - `/avatar` shows her, `/avatar off` sends her away, `/avatar demo` plays a busy job, `/avatar say hello` makes her speak.

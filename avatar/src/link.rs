@@ -39,6 +39,8 @@ pub fn listen() { unsafe { let hi = GetModuleHandleW(null_mut()); let c = wide(C
 pub fn pump() { unsafe { let mut m: MSG = std::mem::zeroed(); while PeekMessageW(&mut m, null_mut(), 0, 0, PM_REMOVE) != 0 { TranslateMessage(&m); DispatchMessageW(&m); } } }
 
 fn child(what: &str, more: u32) -> std::io::Result<std::process::Child> { use std::{os::windows::process::CommandExt, process::*}; let me = std::env::current_exe()?; let go = |f: u32| Command::new(&me).arg(what).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).creation_flags(CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP | f).spawn(); go(more).or_else(|_| go(0)) }
+/// opened with a double click, not from a terminal: the console window is this program's own
+pub fn alone() -> bool { let mut l = [0u32; 2]; unsafe { windows_sys::Win32::System::Console::GetConsoleProcessList(l.as_mut_ptr(), 2) == 1 } }
 /// the step in between: starts the widget and leaves, so she belongs to no session and one session's end does not take her from another
 pub fn hatch() { let _ = child("widget", CREATE_BREAKAWAY_FROM_JOB); }
 /// starts the widget, if there is none, and waits until it can hear

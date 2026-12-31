@@ -27,7 +27,7 @@ impl Memory {
     fn grow(&mut self, v: f64) { if v.is_finite() { self.size = (v.clamp(0.5, 2.5) * 100.).round() / 100.; } } fn sharpen(&mut self, v: f64) { if v.is_finite() { self.res = v.clamp(0., 100.).round(); } }
     /// how wide one character is, in pixels: 8 at the coarsest, 2 at the finest, a little more on a dense screen
     fn cell(&self, scale: f64) -> f64 { let fine = (3.6 / scale).clamp(1.2, 2.); 8. * (fine / 8.).powf(self.res / 100.) * scale }
-    fn save(&self) { if let Some(p) = memory_file() { if p.parent().is_some_and(|d| d.exists()) { let _ = std::fs::write(p, format!("{}size={}\nresolution={}\nback={}\ncalm={}\nvoice={}\nchirp={}\nwalk={}\n", if self.known { format!("x={}\ny={}\n", self.x, self.y) } else { String::new() }, self.size, self.res, self.back as u8, self.calm as u8, self.voice as u8, self.chirp as u8, self.walk as u8)); } } }
+    fn save(&self) { if let Some(p) = memory_file() { if p.parent().is_some_and(|d| std::fs::create_dir_all(d).is_ok()) { let _ = std::fs::write(p, format!("{}size={}\nresolution={}\nback={}\ncalm={}\nvoice={}\nchirp={}\nwalk={}\n", if self.known { format!("x={}\ny={}\n", self.x, self.y) } else { String::new() }, self.size, self.res, self.back as u8, self.calm as u8, self.voice as u8, self.chirp as u8, self.walk as u8)); } } }
 }
 
 /// where to walk: how far to the right, in pixels. She keeps to the screen she is on and does not stop where the mouse is

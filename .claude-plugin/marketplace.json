@@ -1,6 +1,7 @@
 {
   "name": "ascii-avatar-local",
-  "owner": { "name": "ASCII Avatar" },
+  "owner": { "name": "Nezara" },
+  "description": "A live ASCII avatar on your desktop that reacts to what Claude is doing. Windows.",
   "plugins": [
     { "name": "ascii-avatar", "source": "./plugin/ascii-avatar", "description": "A live ASCII avatar on your desktop that reacts to what Claude is doing" }
   ]

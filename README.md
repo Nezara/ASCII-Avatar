@@ -8,6 +8,22 @@ A desktop widget: a woman drawn in blue characters who keeps Claude Code company
   <img src="pictures/working-2.png" width="32%" alt="At full length, with a glowing marker labelled test log beside her">
 </p>
 
+## Installing
+
+Windows 10 or 11, 64-bit, with a graphics driver that has OpenGL 3.3.
+
+**With Claude**, so she reacts to what it does. She works in Claude Code: the Code tab of the Claude desktop app, or the terminal
+(version 2.1.287 or later). She does not run in the Chat or Cowork tabs. In a Claude Code session, type:
+
+    /plugin install ascii-avatar --marketplace Nezara/ASCII-Avatar
+
+In the desktop app you can also use the menus: in the Code tab, **+** beside the message box, then **Plugins**, and add
+`Nezara/ASCII-Avatar` as a marketplace. If she does not appear, start a new session or type `/reload-plugins`. Then `/avatar` shows her.
+
+**On her own**, without Claude: download `ascii-avatar-windows.zip` from the
+[latest release](https://github.com/Nezara/ASCII-Avatar/releases/latest), unzip it and open `avatar.exe`. Right-click her to
+change her settings or send her away. She is not signed, so Windows may warn you the first time: choose **More info**, then **Run anyway**.
+
 ## What is here
 
 | Folder | What it is |
