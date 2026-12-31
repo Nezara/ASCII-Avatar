@@ -1,6 +1,6 @@
 {
   "name": "ascii-avatar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A live ASCII avatar on your desktop that reacts to what Claude is doing. Windows. Runs locally and uses no tokens.",
   "author": { "name": "Nezara" },
   "license": "Apache-2.0",

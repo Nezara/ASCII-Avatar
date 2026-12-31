@@ -7,31 +7,62 @@ import type { Child, EngineInterface, Register } from 'claude-code'
 type Kind = 'Prompt' | 'Text' | 'Plan' | 'Tool' | 'Ok' | 'Fail' | 'Blocked' | 'Needs' | 'Resume' | 'Stop' | 'GaveUp' | 'Halt'
 
 let link: Child | undefined
+let opening: Promise<boolean> | undefined
+let hasWorked = false
+let failedAt = 0
+/** Milliseconds before another try, after a link that never worked. One that did is opened again at once. */
+const AGAIN = 10_000
 let isWaiting = false
 
 const flat = (s: string, most: number) => s.replace(/\s+/g, ' ').trim().slice(0, most)
 
-/** One line to the avatar. Never awaited by a hook that Claude is waiting on, and never throws. */
-const tell = async ($: EngineInterface, line: string) => {
-  if (!link) return
+/** Opens the way to her. `--start` also brings her onto the desktop; without it, she stays away if she was sent away. */
+const connect = async ($: EngineInterface, ...more: string[]) => {
+  hasWorked = false
   try {
-    await $.process.send({ token: link, text: `${line}\n` })
-  } catch {
-    link = undefined
-  }
-}
-const event = ($: EngineInterface, kind: Kind, name = '', text = '') => void tell($, `${kind}\t${flat(name, 80)}\t${text}`)
-
-const start = async ($: EngineInterface) => {
-  try {
-    const opened = await $.process.open({ argv: [`${$.plugin.root}/native/avatar.exe`, 'link', '--start'] })
-    link = opened.token
+    link = (await $.process.open({ argv: [`${$.plugin.root}/native/avatar.exe`, 'link', ...more] })).token
     return true
   } catch (error) {
+    failedAt = Date.now()
     $.ui.log(`the avatar could not start: ${String(error)}`, { to: 'debug' })
     return false
   }
 }
+const start = ($: EngineInterface) => connect($, '--start')
+
+/** Lets go of a link that failed, so that the next line opens a new one. Its end tells her that this one has gone. */
+const drop = async ($: EngineInterface, broken: Child) => {
+  if (link !== broken) return
+  link = undefined
+  try {
+    await $.process.close({ token: broken })
+  } catch {
+    // it had ended already
+  }
+}
+
+/** The link, opened again if it was lost. Lines that come at the same moment share one attempt. */
+const reach = async ($: EngineInterface) => {
+  if (link || (!opening && Date.now() - failedAt < AGAIN)) return link
+  opening ??= connect($).finally(() => (opening = undefined))
+  await opening
+  return link
+}
+
+/** One line to the avatar. Never awaited by a hook that Claude is waiting on, and never throws. */
+const tell = async ($: EngineInterface, line: string) => {
+  const to = link ?? (await reach($))
+  if (!to) return
+  try {
+    await $.process.send({ token: to, text: `${line}\n` })
+    hasWorked = true
+  } catch (error) {
+    $.ui.log(`the avatar's link failed: ${String(error)}`, { to: 'debug' })
+    if (!hasWorked) failedAt = Date.now()
+    await drop($, to)
+  }
+}
+const event = ($: EngineInterface, kind: Kind, name = '', text = '') => void tell($, `${kind}\t${flat(name, 80)}\t${text}`)
 
 const PANE = 'ascii-avatar'
 /** The two sliders. Their values live with the avatar, who remembers them; these are the plugin's copy, to draw from. */

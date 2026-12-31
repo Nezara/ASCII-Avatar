@@ -51,3 +51,37 @@ test('tools still run when the avatar is missing', async ($, on) => {
   const ran = await $.tool.call({ tool: 'Read', file_path: '/a' })
   expect(ran.result).toBe('fine')
 })
+
+test('a link that fails once is opened again, without bringing her back', async ($, on) => {
+  const opened: string[][] = []
+  const sent: string[] = []
+  let closed = 0
+  let isBroken = false
+  on('command.register', () => ({ value: { command: 'avatar' } }))
+  on('process.open', (_, e) => {
+    opened.push(e.argv.slice(1))
+    return { value: { token: `link${opened.length}` } as never }
+  })
+  on('process.close', () => {
+    closed++
+    return { value: undefined }
+  })
+  on('process.send', (_, e) => {
+    if (isBroken && opened.length === 1) throw new Error('too much waiting')
+    sent.push(`${opened.length} ${e.text.split('\t')[0]}`)
+    return { value: undefined }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('tool.call', () => ({ result: {} }))
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: 'Read', file_path: '/a' })
+  isBroken = true
+  await $.tool.call({ tool: 'Read', file_path: '/b' })
+  await $.tool.call({ tool: 'Read', file_path: '/c' })
+
+  expect(opened).toEqual([['link', '--start'], ['link']])
+  expect(closed).toBe(1)
+  expect(sent.slice(0, 2)).toEqual(['1 Tool', '1 Ok'])
+  expect(sent.slice(-2)).toEqual(['2 Tool', '2 Ok'])
+})
